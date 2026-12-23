@@ -6,7 +6,7 @@ sample. Full training, baselines (TS2Vec, SimMTM, SpecAugment, supervised
 CNN) and 5/10/50-shot results are the second half, after 20 Jan.
 
 - [x] Dec 22: repo, README, plan
-- [ ] Dec 23: CWRU dataset notes + download script skeleton
+- [x] Dec 23: CWRU dataset notes + download script skeleton
 - [ ] Dec 24: .mat file loader
 - [ ] Dec 25: signal windowing (fixed-length segments)
 - [ ] Dec 26: train/test split by load (no leakage)
@@ -35,3 +35,62 @@ CNN) and 5/10/50-shot results are the second half, after 20 Jan.
 - [ ] Jan 18: README results placeholder + structure
 - [ ] Jan 19: half-way review notes
 - [ ] Jan 20: half-project checkpoint tag + summary
+
+## Decisions
+- 22 Dec: CWRU 12 kHz drive-end only, all fault sizes, all loads,
+  train/test split by load. Fan-end and 48 kHz are future work.
+  Reason: one bearing geometry keeps the fault-band masking claim clean.
+- 22 Dec (Day 2 rules, approved): normal baseline files 97-100 are 48 kHz,
+  decimate to 12 kHz anti-aliased; outer race 6 o'clock only; keep all
+  sizes that exist, note no 0.028" drive-end outer race file.
+# Novelty tests to add after Jan 20 (second half)
+
+Core stays: CWRU 12 kHz drive-end only, all fault sizes, all loads.
+These tests do not change the daily plan to Jan 20. They are for the
+second half, when full training and baselines happen.
+
+## 1. Masking ablation — proves the idea
+Same encoder, same labels, same split, same seeds. Only masking changes.
+
+| Row | Masking |
+|---|---|
+| Ours | Hide non-fault bands only, fault bands kept |
+| Random | Hide the same % of spectrum, chosen at random |
+| None | No spectral masking |
+| Wrong bands | Hide the fault bands, keep the rest |
+
+The "wrong bands" row is the strong one. If ours beats random but
+wrong-bands also does well, the fault-band claim is weak. If ours wins
+and wrong-bands drops, the physics is doing the work.
+
+Keep the masked percentage equal in ours / random / wrong-bands,
+otherwise the panel can say the difference is just "less masking".
+
+## 2. Cross-load test — proves it generalises
+Train on some loads, test on a load never seen.
+
+Leakage trap: pre-training must also exclude the test load.
+If unlabelled signals from the test load were used in pre-training,
+it is not an unseen-load test, and a panel can fairly reject it.
+
+## 3. Small-fault test — early detection story
+Train on larger faults, test on the smallest 0.007" fault.
+
+Same trap: exclude 0.007" files from pre-training too, or label the
+result honestly as "seen in pre-training, few labels only".
+Note: there is no 0.028" drive-end outer race file, so outer race
+training sizes are 0.007 / 0.014 / 0.021 only.
+
+## Skip for now
+- Fan-end transfer: different bearing geometry, messy, easy to get wrong.
+- 48 kHz harmonics: more compute, weak story gain.
+Add fan-end only as a bonus if the core finishes early.
+
+## Cost
+About 3-4 extra days in the second half: 1 day ablation runs setup,
+1 day cross-load, 1 day small-fault, 1 day tables/plots.
+No extra days before Jan 20.
+- 23 Dec (balancing, approved): split by load first; cap windows per file;
+  stratified few-shot label sampling (5/10/50 per class); stratified
+  batches in pre-training as helper only. Normal class has only 4 files,
+  so variety is limited even after windowing.
