@@ -8,7 +8,7 @@ CNN) and 5/10/50-shot results are the second half, after 20 Jan.
 - [x] Dec 22: repo, README, plan
 - [x] Dec 23: CWRU dataset notes + download script skeleton
 - [x] Dec 24: .mat file loader
-- [ ] Dec 25: signal windowing (fixed-length segments)
+- [x] Dec 25: signal windowing (fixed-length segments)
 - [ ] Dec 26: train/test split by load (no leakage)
 - [ ] Dec 27: few-shot sampler (5/10/50 labels)
 - [ ] Dec 28: FFT spectrum helper + plot
