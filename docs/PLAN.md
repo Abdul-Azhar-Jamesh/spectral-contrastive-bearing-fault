@@ -10,7 +10,7 @@ CNN) and 5/10/50-shot results are the second half, after 20 Jan.
 - [x] Dec 24: .mat file loader
 - [x] Dec 25: signal windowing (fixed-length segments)
 - [x] Dec 26: train/test split by load (no leakage)
-- [ ] Dec 27: few-shot sampler (5/10/50 labels)
+- [x] Dec 27: few-shot sampler (5/10/50 labels)
 - [ ] Dec 28: FFT spectrum helper + plot
 - [ ] Dec 29: bearing geometry constants (SKF 6205)
 - [ ] Dec 30: BPFO/BPFI/BSF/FTF calculation
@@ -94,3 +94,28 @@ No extra days before Jan 20.
   stratified few-shot label sampling (5/10/50 per class); stratified
   batches in pre-training as helper only. Normal class has only 4 files,
   so variety is limited even after windowing.
+- 23 Dec (Day 3 loader, approved): src/data_loader.py returns signal +
+  metadata (label, size, load, rpm); normal decimated 48->12 kHz inside
+  loader; missing RPM (98, 99, 3001-3008) filled nominal + flagged
+  estimated; exact _DE_time key match first (99.mat also contains X098).
+- 23 Dec: fault-frequency test prepared locally (src/bearing.py,
+  tests/test_bearing.py), verified BPFO 3.585 BPFI 5.415 FTF 0.3983
+  BSF 2.357, fails on 4.7135=2xBSF. Push with Dec 29-30 work.
+- 24 Dec (Day 4 windowing, approved): 2048-sample windows; 50% overlap
+  for pre-training, non-overlapping for evaluation; keep all windows,
+  stratified batches + class weights for pre-training, cap per class
+  only for labelled few-shot sets. (Counts: normal 409 windows total
+  vs ~1,878 inner/ball, 1:3:4:4 per load after per-file cap.)
+- 25 Dec (Day 5 load split, approved): hold out 3 HP as unseen test load;
+  few-shot 5/10/50 labels pooled from training loads (0/1/2 HP), not
+  from test load; test load excluded from pre-training too. Reason:
+  only 59 non-overlapping normal windows in one load, so 50-shot from
+  test load would leave 9 to test on. Checks:
+  ~/workspace/proactivity/Day5_load_split_checks.md
+- 26 Dec (Day 6 few-shot sampler, approved): support drawn
+  seed-repeatably from the non-overlapping training pool, exactly
+  5/10/50 per class, spread round-robin across source files so fault
+  sizes/loads are covered; any 3 HP test-load window in the pool is
+  hard-rejected. Query stays all 709 held-out-load windows, scored
+  with macro F1. Train pool: 147 normal / 531 outer race / 707 inner
+  race / 707 ball windows.
