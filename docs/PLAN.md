@@ -11,7 +11,7 @@ CNN) and 5/10/50-shot results are the second half, after 20 Jan.
 - [x] Dec 25: signal windowing (fixed-length segments)
 - [x] Dec 26: train/test split by load (no leakage)
 - [x] Dec 27: few-shot sampler (5/10/50 labels)
-- [ ] Dec 28: FFT spectrum helper + plot
+- [x] Dec 28: FFT spectrum helper + plot
 - [ ] Dec 29: bearing geometry constants (SKF 6205)
 - [ ] Dec 30: BPFO/BPFI/BSF/FTF calculation
 - [ ] Dec 31: fault-band ranges from rpm
@@ -119,3 +119,6 @@ No extra days before Jan 20.
   hard-rejected. Query stays all 709 held-out-load windows, scored
   with macro F1. Train pool: 147 normal / 531 outer race / 707 inner
   race / 707 ball windows.
+- 28 Dec (Day 7 FFT helper, approved): mean removed, Hann window,
+  one-sided FFT, 2048-sample window = 1025 bins about 5.86 Hz apart
+  over 0-6 kHz, magnitude scaled so a sine peak reads as its amplitude.
