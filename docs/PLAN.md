@@ -12,8 +12,8 @@ CNN) and 5/10/50-shot results are the second half, after 20 Jan.
 - [x] Dec 26: train/test split by load (no leakage)
 - [x] Dec 27: few-shot sampler (5/10/50 labels)
 - [x] Dec 28: FFT spectrum helper + plot
-- [ ] Dec 29: bearing geometry constants (SKF 6205)
-- [ ] Dec 30: BPFO/BPFI/BSF/FTF calculation
+- [x] Dec 29: bearing geometry constants (SKF 6205) + BPFO/BPFI/BSF/FTF calculation
+- [ ] Dec 30: fault-frequency harmonics (2x/3x)
 - [ ] Dec 31: fault-band ranges from rpm
 - [ ] Jan 1: spectral masking (hide non-fault bands)
 - [ ] Jan 2: masking tests (fault peaks preserved)
@@ -122,3 +122,8 @@ No extra days before Jan 20.
 - 28 Dec (Day 7 FFT helper, approved): mean removed, Hann window,
   one-sided FFT, 2048-sample window = 1025 bins about 5.86 Hz apart
   over 0-6 kHz, magnitude scaled so a sine peak reads as its amplitude.
+-  28 Dec (Day 8 bearing, approved): push whole src/bearing.py on
+  Dec 29 - SKF 6205 geometry constants (9 balls, 7.94 mm ball,
+  39.04 mm pitch, 0 deg) plus fault_frequencies(rpm); geometry-derived
+  multiples match CWRU BPFO 3.585 / BPFI 5.415 / BSF 2.357 / FTF 0.3983.
+  Dec 30 is then fault-frequency harmonics (2x/3x).
