@@ -13,7 +13,7 @@ CNN) and 5/10/50-shot results are the second half, after 20 Jan.
 - [x] Dec 27: few-shot sampler (5/10/50 labels)
 - [x] Dec 28: FFT spectrum helper + plot
 - [x] Dec 29: bearing geometry constants (SKF 6205) + BPFO/BPFI/BSF/FTF calculation
-- [ ] Dec 30: fault-frequency harmonics (2x/3x)
+- [x] Dec 30: fault-frequency harmonics (2x/3x)
 - [ ] Dec 31: fault-band ranges from rpm
 - [ ] Jan 1: spectral masking (hide non-fault bands)
 - [ ] Jan 2: masking tests (fault peaks preserved)
@@ -127,3 +127,7 @@ No extra days before Jan 20.
   39.04 mm pitch, 0 deg) plus fault_frequencies(rpm); geometry-derived
   multiples match CWRU BPFO 3.585 / BPFI 5.415 / BSF 2.357 / FTF 0.3983.
   Dec 30 is then fault-frequency harmonics (2x/3x).
+- 29 Dec (Day 9 harmonics, approved): 3 harmonics, not 5.
+  fault_harmonics(rpm, n_harmonics=3, max_hz=6000) returns centre
+  frequencies [f, 2f, 3f] per fault, capped below Nyquist; band
+  width stays a masking-day decision.
