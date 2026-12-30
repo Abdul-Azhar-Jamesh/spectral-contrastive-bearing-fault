@@ -10,6 +10,7 @@ from src.bearing import (
     NUM_BALLS,
     PITCH_DIAMETER_MM,
     fault_frequencies,
+    fault_harmonics,
     geometry_multiples,
 )
 
@@ -50,10 +51,41 @@ def test_geometry_multiples_match_published_cwru_values():
         )
 
 
+def test_harmonics_default_three():
+    harmonics = fault_harmonics(1797)  # 0 HP load speed
+    for name, fundamental in fault_frequencies(1797).items():
+        assert harmonics[name] == [
+            fundamental,
+            2 * fundamental,
+            3 * fundamental,
+        ], name
+    # Spot-check against the verified 1797 rpm values.
+    assert abs(harmonics["BPFI"][0] - 162.2) < 0.1
+    assert abs(harmonics["BPFO"][2] - 322.1) < 0.1
+
+
+def test_harmonics_capped_below_nyquist():
+    harmonics = fault_harmonics(1797, n_harmonics=100)
+    for values in harmonics.values():
+        assert values and all(v < 6000.0 for v in values)
+
+
+def test_harmonics_rejects_bad_inputs():
+    for bad_rpm, bad_n in [(0, 3), (-1, 3), (1797, 0)]:
+        try:
+            fault_harmonics(bad_rpm, n_harmonics=bad_n)
+        except ValueError:
+            continue
+        raise AssertionError(f"no ValueError for rpm={bad_rpm}, n={bad_n}")
+
+
 if __name__ == "__main__":
     test_geometry_constants()
     test_geometry_multiples_match_published_cwru_values()
     test_multiples_match_published_cwru_values()
     test_bsf_is_not_2xbsf()
     test_frequencies_scale_with_rpm()
+    test_harmonics_default_three()
+    test_harmonics_capped_below_nyquist()
+    test_harmonics_rejects_bad_inputs()
     print("all fault-frequency tests passed")
