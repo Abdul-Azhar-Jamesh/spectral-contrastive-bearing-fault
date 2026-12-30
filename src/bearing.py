@@ -47,3 +47,21 @@ def fault_frequencies(rpm):
     """Return fault frequencies in Hz for a shaft speed in rpm."""
     shaft_hz = rpm / 60.0
     return {name: mult * shaft_hz for name, mult in FAULT_MULTIPLES.items()}
+
+
+def fault_harmonics(rpm, n_harmonics=3, max_hz=6000.0):
+    """Return {fault: [f, 2f, ..., n*f]} in Hz, capped below max_hz.
+
+    Default is 3 harmonics (approved 29 Dec 2026): 4x/5x are weak and
+    would widen later masking. max_hz defaults to Nyquist at 12 kHz
+    sampling. These are plain centre frequencies; band width is a
+    masking-day decision.
+    """
+    if rpm <= 0:
+        raise ValueError(f"rpm must be positive, got {rpm}")
+    if n_harmonics < 1:
+        raise ValueError(f"n_harmonics must be >= 1, got {n_harmonics}")
+    return {
+        name: [k * f for k in range(1, n_harmonics + 1) if k * f < max_hz]
+        for name, f in fault_frequencies(rpm).items()
+    }
