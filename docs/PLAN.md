@@ -14,7 +14,7 @@ CNN) and 5/10/50-shot results are the second half, after 20 Jan.
 - [x] Dec 28: FFT spectrum helper + plot
 - [x] Dec 29: bearing geometry constants (SKF 6205) + BPFO/BPFI/BSF/FTF calculation
 - [x] Dec 30: fault-frequency harmonics (2x/3x)
-- [ ] Dec 31: fault-band ranges from rpm
+- [x] Dec 31: fault-band ranges from rpm
 - [ ] Jan 1: spectral masking (hide non-fault bands)
 - [ ] Jan 2: masking tests (fault peaks preserved)
 - [ ] Jan 3: two-view augmentation pipeline
@@ -131,3 +131,7 @@ No extra days before Jan 20.
   fault_harmonics(rpm, n_harmonics=3, max_hz=6000) returns centre
   frequencies [f, 2f, 3f] per fault, capped below Nyquist; band
   width stays a masking-day decision.
+- 30 Dec (Day 10 fault bands, approved): fault_bands(rpm) returns merged
+  (low, high) ranges around the 3 harmonics per fault, half-width
+  max(15 Hz, 5% of centre), clipped to 0-6000 Hz, overlaps merged.
+  At 1797 rpm: 7 bands, about 278 Hz kept (4.6% of 0-6 kHz).
