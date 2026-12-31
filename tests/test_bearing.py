@@ -9,6 +9,7 @@ from src.bearing import (
     FAULT_MULTIPLES,
     NUM_BALLS,
     PITCH_DIAMETER_MM,
+    fault_bands,
     fault_frequencies,
     fault_harmonics,
     geometry_multiples,
@@ -79,6 +80,37 @@ def test_harmonics_rejects_bad_inputs():
         raise AssertionError(f"no ValueError for rpm={bad_rpm}, n={bad_n}")
 
 
+def test_fault_bands_1797_rpm():
+    bands = fault_bands(1797)  # 0 HP load speed
+    assert len(bands) == 7, bands
+    kept = sum(high - low for low, high in bands)
+    assert abs(kept - 278) < 2, kept  # about 4.6% of 0-6 kHz
+    assert bands[0][0] == 0.0  # low edge clipped at 0
+    assert all(low < high <= 6000.0 for low, high in bands)
+    # Sorted and non-overlapping after merging.
+    assert all(bands[i][1] < bands[i + 1][0] for i in range(len(bands) - 1))
+    # BPFO 3x (322.1 Hz) and BPFI 2x (324.4 Hz) merge into one band.
+    assert any(low < 322.1 and high > 324.4 for low, high in bands)
+
+
+def test_fault_bands_1730_rpm_test_load():
+    bands = fault_bands(1730)  # 3 HP held-out load speed
+    assert len(bands) == 7, bands
+    kept = sum(high - low for low, high in bands)
+    assert abs(kept - 273) < 2, kept  # about 4.5% of 0-6 kHz
+
+
+def test_fault_bands_rejects_bad_inputs():
+    for kwargs in [{"rpm": 0}, {"rpm": -1},
+                   {"rpm": 1797, "min_half_width_hz": 0},
+                   {"rpm": 1797, "rel_half_width": -0.1}]:
+        try:
+            fault_bands(**kwargs)
+        except ValueError:
+            continue
+        raise AssertionError(f"no ValueError for {kwargs}")
+
+
 if __name__ == "__main__":
     test_geometry_constants()
     test_geometry_multiples_match_published_cwru_values()
@@ -88,4 +120,7 @@ if __name__ == "__main__":
     test_harmonics_default_three()
     test_harmonics_capped_below_nyquist()
     test_harmonics_rejects_bad_inputs()
+    test_fault_bands_1797_rpm()
+    test_fault_bands_1730_rpm_test_load()
+    test_fault_bands_rejects_bad_inputs()
     print("all fault-frequency tests passed")
