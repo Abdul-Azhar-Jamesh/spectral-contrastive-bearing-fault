@@ -15,7 +15,7 @@ CNN) and 5/10/50-shot results are the second half, after 20 Jan.
 - [x] Dec 29: bearing geometry constants (SKF 6205) + BPFO/BPFI/BSF/FTF calculation
 - [x] Dec 30: fault-frequency harmonics (2x/3x)
 - [x] Dec 31: fault-band ranges from rpm
-- [ x] Jan 1: spectral masking (hide non-fault bands)
+- [x] Jan 1: spectral masking (hide non-fault bands)
 - [ ] Jan 2: masking tests (fault peaks preserved)
 - [ ] Jan 3: two-view augmentation pipeline
 - [ ] Jan 4: 1D-CNN encoder block
