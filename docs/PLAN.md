@@ -15,7 +15,7 @@ CNN) and 5/10/50-shot results are the second half, after 20 Jan.
 - [x] Dec 29: bearing geometry constants (SKF 6205) + BPFO/BPFI/BSF/FTF calculation
 - [x] Dec 30: fault-frequency harmonics (2x/3x)
 - [x] Dec 31: fault-band ranges from rpm
-- [ ] Jan 1: spectral masking (hide non-fault bands)
+- [ x] Jan 1: spectral masking (hide non-fault bands)
 - [ ] Jan 2: masking tests (fault peaks preserved)
 - [ ] Jan 3: two-view augmentation pipeline
 - [ ] Jan 4: 1D-CNN encoder block
@@ -135,3 +135,8 @@ No extra days before Jan 20.
   (low, high) ranges around the 3 harmonics per fault, half-width
   max(15 Hz, 5% of centre), clipped to 0-6000 Hz, overlaps merged.
   At 1797 rpm: 7 bands, about 278 Hz kept (4.6% of 0-6 kHz).
+- 31 Dec (Day 11 masking, approved): src/masking.py hard-zeroes bins
+  outside fault_bands(rpm), full 1025-bin spectrum kept (49 bins kept
+  at 1797 rpm, 46 at 1730 rpm). Optional keep_mask lets the ablation
+  random / wrong-bands rows keep the same ~49 bins elsewhere, so the
+  masked percentage stays equal across rows.
