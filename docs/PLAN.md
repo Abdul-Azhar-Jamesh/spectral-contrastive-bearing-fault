@@ -16,7 +16,7 @@ CNN) and 5/10/50-shot results are the second half, after 20 Jan.
 - [x] Dec 30: fault-frequency harmonics (2x/3x)
 - [x] Dec 31: fault-band ranges from rpm
 - [x] Jan 1: spectral masking (hide non-fault bands)
-- [ ] Jan 2: masking tests (fault peaks preserved)
+- [x] Jan 2: masking tests (fault peaks preserved)
 - [ ] Jan 3: two-view augmentation pipeline
 - [ ] Jan 4: 1D-CNN encoder block
 - [ ] Jan 5: BiLSTM head
@@ -140,3 +140,8 @@ No extra days before Jan 20.
   at 1797 rpm, 46 at 1730 rpm). Optional keep_mask lets the ablation
   random / wrong-bands rows keep the same ~49 bins elsewhere, so the
   masked percentage stays equal across rows.
+- 1 Jan (Day 12 masking tests, approved): tests/test_masking.py only,
+  no new feature code. Covers kept bins unchanged / rest exactly 0,
+  49 bins at 1797 rpm and 46 at 1730 rpm, fault peak preserved while
+  an off-band peak is hidden, custom keep_mask with the same 49-bin
+  count for the ablation rows, bad inputs raising, input unmodified.
